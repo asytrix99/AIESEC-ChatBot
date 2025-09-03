@@ -1,0 +1,34 @@
+import telegram.ext
+
+with open('token.txt', 'r') as f:
+    TOKEN = f.read()
+
+def start(update, context):
+    update.message.reply_text("Hello! Welcome to AIESEC in NUS Bot!")
+    
+def help(update, context):
+    update.message.reply_text("""The following commands are available:
+                              
+                              /start -> Welcome Message
+                              /help -> This Message
+                              /content -> Information about AIESEC in NUS Bot
+                              /contact -> Information about Contact
+                              """)
+
+def content(update, context):
+    update.message.reply_text("We can help you to match you preferences in oGV or oGTA programs to your needs!")
+
+def contact(update, context):
+    update.message.reply_text("You can contact the developers here @bingchilling or @fookang on Telegram.")
+
+updater = telegram.ext.Updater(TOKEN, use_context=True)
+disp = updater.dispatcher
+
+disp.add_handler(telegram.ext.CommandHandler("start", start))
+disp.add_handler(telegram.ext.CommandHandler("help", help))
+disp.add_handler(telegram.ext.CommandHandler("content", content))
+disp.add_handler(telegram.ext.CommandHandler("contact", contact))
+
+updater.start_polling()
+updater.idle()
+
