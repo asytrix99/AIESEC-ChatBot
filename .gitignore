@@ -1,0 +1,3 @@
+# Ignore token.txt (contains secrets or API keys)
+token.txt
+  
